@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CraftyNex â€“ Where Code Meets Next-Gen Creativity</title>
+  <link rel="icon" href="assets/craftynex-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Devicon CDN for programming language icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card-bg: rgba(15, 15, 25, 0.7);
+      --accent-start: #00d4ff;
+      --accent-end: #007bff;
+      --accent-glow: #00d4ff33;
+      --text-primary: #f0f4ff;
+      --text-secondary: #a0b0ff;
+      --glow: rgba(0, 212, 255, 0.35);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #0a0a0f 0%, #000 100%);
+      position: relative;
+    }
+    canvas#particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(20px);
+      background: rgba(10, 10, 15, 0.5);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.18);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.4s ease;
+    }
+    .nav-links a:hover {
+      color: var(--accent-start);
+      text-shadow: 0 0 15px var(--glow);
+    }
+    .btn-primary {
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      box-shadow: 0 0 25px var(--accent-glow);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: translateX(-100%);
+      transition: 0.7s;
+    }
+    .btn-primary:hover::after {
+      transform: translateX(100%);
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 0 45px var(--accent-glow);
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 820px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 0 5%;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 800;
+      margin-bottom: 1.8rem;
+      background: linear-gradient(90deg, #fff, var(--accent-start), #fff, var(--accent-end), #fff);
+      background-size: 200% 100%;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 8s linear infinite;
+      text-shadow: 0 0 50px var(--glow);
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .hero p {
+      font-size: 1.6rem;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin-bottom: 3.5rem;
+      line-height: 1.6;
+    }
+
+    .floating-elements .float-card {
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 212, 255, 0.22);
+      transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .floating-elements .float-card:hover {
+      transform: perspective(1200px) rotateX(2deg) rotateY(4deg) translateY(-25px) scale(1.08);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px var(--glow);
+    }
+
+    /* Services */
+    .services {
+      padding: 12rem 5% 8rem;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+    }
+    .section-title {
+      text-align: center;
+      font-size: 3.8rem;
+      margin-bottom: 5rem;
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+      -webkit-text-fill-color: transparent;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.8rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 24px;
+      padding: 2.8rem 2.2rem;
+      transition: all 0.6s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(45deg, transparent, var(--accent-start), transparent);
+      opacity: 0;
+      transition: opacity 0.6s;
+      border-radius: 24px;
+      pointer-events: none;
+    }
+    .service-card:hover::before {
+      opacity: 0.7;
+    }
+    .service-card:hover {
+      transform: translateY(-16px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px var(--glow);
+    }
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 1.8rem;
+      background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+      -webkit-text-fill-color: transparent;
+    }
+
+   /* Tech Stack Showcase */
+.tech-stack {
+  padding: 8rem 5% 10rem;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+}
+
+.tech-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;          /* more breathing room */
+  max-width: 1400px;
+  margin: 4rem auto 0;
+}
+
+.tech-icon-wrapper {
+  position: relative;   /* important for positioning tooltip */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-icon {
+  font-size: 6rem;      /* bit larger for impact */
+  transition: all 0.4s ease;
+  filter: grayscale(0.3) brightness(1.1);
+  cursor: pointer;
+}
+
+.tech-icon:hover {
+  transform: translateY(-14px) scale(1.25) rotate(10deg);
+  filter: grayscale(0) brightness(1.4) drop-shadow(0 0 20px var(--glow));
+}
+
+/* CSS-only Tooltip */
+.tech-icon-wrapper .tech-icon::after {
+  content: attr(data-tooltip);   /* pulls from data-tooltip attribute */
+  position: absolute;
+  bottom: 100%;                  /* appears ABOVE the icon */
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(10, 10, 30, 0.95);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  padding: 1rem 1.4rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  width: max-content;
+  max-width: 340px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+  pointer-events: none;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 30px var(--glow);
+  z-index: 10;
+}
+
+.tech-icon-wrapper .tech-icon:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-15px);   /* lift it up nicely */
+}
+
+/* Small arrow/triangle below tooltip */
+.tech-icon-wrapper .tech-icon::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid rgba(10, 10, 30, 0.95);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+  z-index: 10;
+}
+
+.tech-icon-wrapper .tech-icon:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+/* Mobile touch support â€” tooltips appear on tap too (hover works on touch devices) */
+@media (hover: none) {
+  .tech-icon-wrapper .tech-icon:active::after,
+  .tech-icon-wrapper .tech-icon:active::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-15px);
+  }
+  .tech-icon-wrapper .tech-icon:active::before {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@media (max-width: 768px) {
+  .tech-icon { font-size: 5rem; }
+  .tech-icon-wrapper .tech-icon::after { font-size: 1rem; padding: 0.9rem 1.2rem; max-width: 280px; }
+}
+  
+    /* craftynex-brand-overrides */
+    .logo {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.7rem;
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      -webkit-text-fill-color: initial !important;
+      color: #f8fbff !important;
+      letter-spacing: 0 !important;
+      line-height: 1;
+    }
+    .logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 184, 255, 0.5);
+      box-shadow: 0 0 0 5px rgba(22, 184, 255, 0.06), 0 14px 32px rgba(22, 184, 255, 0.18);
+    }
+    .logo span span { color: #16b8ff; }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <nav>
+    <div class="logo"><img src="assets/craftynex-logo.png" alt=""><span>Crafty<span>Nex</span></span></div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#services">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+    <button class="btn-primary">Get Started</button>
+  </nav>
+
+  <section class="hero">
+    <div class="floating-elements">
+      <div class="float-card" style="top:12%; left:7%; width:240px;">
+        <div class="icon">ðŸ“Š</div>
+        <p>Real-Time Analytics</p>
+      </div>
+      <div class="float-card" style="top:25%; right:10%; width:280px;">
+        <div class="icon">ðŸ“±</div>
+        <p>Next-Gen Mobile UX</p>
+      </div>
+      <div class="float-card" style="bottom:18%; left:15%; width:260px;">
+        <div class="icon">ðŸ’»</div>
+        <p>Scalable Web Apps</p>
+      </div>
+      <div class="float-card" style="top:42%; right:13%; width:220px;">
+        <div class="icon">âš¡</div>
+        <p>Serverless Backend</p>
+      </div>
+    </div>
+
+    <h1>Elevate Your<br>Digital Universe</h1>
+    <p>From pixel-perfect UI/UX to powerful full-stack solutions â€” we turn ideas into code that shines.</p>
+    <button class="btn-primary" style="font-size:1.3rem; padding:1.2rem 3rem;">Launch Project</button>
+  </section>
+
+  <section class="services" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">ðŸŒ</div>
+        <h3>Web Designing & Development</h3>
+        <p>Blazing-fast, responsive, accessible websites with modern frameworks & stunning UI/UX.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">ðŸ“±</div>
+        <h3>Android & iOS App Development</h3>
+        <p>Native + cross-platform apps with buttery-smooth animations and offline magic.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">ðŸ› ï¸</div>
+        <h3>Custom Software Solutions</h3>
+        <p>Enterprise-grade SaaS, automation, AI integrations â€” built to scale.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">ðŸ“ˆ</div>
+        <h3>SEO & Digital Marketing</h3>
+        <p>Data-driven growth: from on-page to full-funnel strategies.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">ðŸ“¢</div>
+        <h3>Ads & Social Media Management</h3>
+        <p>High-ROI campaigns â€” Google, Meta, LinkedIn, TikTok & more.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">ðŸŽ¥</div>
+        <h3>Video Editing & Motion Design</h3>
+        <p>Cinematic brand stories, explainer videos, UI motion prototypes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tech-stack">
+    <h2 class="section-title">Tech Stack We Love</h2>
+    <p style="font-size:1.4rem; color:var(--text-secondary); max-width:800px; margin:0 auto 2rem;">
+      Crafting beautiful & performant experiences with these powerful tools
+    </p>
+    <div class="tech-icons">
+      <i class="devicon-html5-plain colored tech-icon" title="HTML5"></i>
+      <i class="devicon-css3-plain colored tech-icon" title="CSS3"></i>
+      <i class="devicon-javascript-plain colored tech-icon" title="JavaScript"></i>
+      <i class="devicon-typescript-plain colored tech-icon" title="TypeScript"></i>
+      <i class="devicon-react-original colored tech-icon" title="React"></i>
+      <i class="devicon-nextjs-original colored tech-icon" title="Next.js"></i>
+      <i class="devicon-nodejs-plain colored tech-icon" title="Node.js"></i>
+      <i class="devicon-python-plain colored tech-icon" title="Python"></i>
+      <i class="devicon-java-plain colored tech-icon" title="Java"></i>
+      <i class="devicon-flutter-plain colored tech-icon" title="Flutter"></i>
+      <i class="devicon-git-plain colored tech-icon" title="Git"></i>
+      <i class="devicon-docker-plain colored tech-icon" title="Docker"></i>
+      <i class="devicon-amazonwebservices-original colored tech-icon" title="AWS"></i>
+    </div>
+  </section>
+
+
+
+  
+  <script>
+    // Floating cards parallax
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.float-card').forEach(card => {
+        const speed = 0.18;
+        const yPos = -(window.scrollY * speed);
+        card.style.transform = `perspective(1300px) rotateX(6deg) rotateY(10deg) translateY(${yPos}px)`;
+      });
+    });
+
+    // Particle magic background
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    const particlesArray = [];
+    const numberOfParticles = 80;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = Math.random() * 0.6 - 0.3;
+        this.speedY = Math.random() * 0.6 - 0.3;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+        if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = 'rgba(0, 212, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      for (let i = 0; i < numberOfParticles; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+  </script>
+</body>
+</html>

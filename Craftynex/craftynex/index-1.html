@@ -1,0 +1,343 @@
+﻿```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CraftyNex â€” Build the Future</title>
+  <link rel="icon" href="assets/craftynex-logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Inter;
+background:#050509;
+color:white;
+overflow-x:hidden;
+}
+
+/* Aurora background */
+
+.aurora{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 30%, rgba(0,212,255,.2), transparent 40%),
+radial-gradient(circle at 80% 60%, rgba(0,123,255,.25), transparent 40%);
+animation:auroraMove 10s infinite alternate;
+}
+
+@keyframes auroraMove{
+0%{transform:translateY(0)}
+100%{transform:translateY(-60px)}
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 6%;
+backdrop-filter:blur(20px);
+background:rgba(0,0,0,.3);
+z-index:1000;
+}
+
+.logo{
+font-size:24px;
+font-weight:800;
+background:linear-gradient(90deg,#00d4ff,#007bff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+color:#9aa5ff;
+text-decoration:none;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 10%;
+}
+
+.hero h1{
+font-size:clamp(3rem,8vw,6rem);
+font-weight:800;
+background:linear-gradient(90deg,#fff,#00d4ff,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:20px;
+}
+
+.hero p{
+color:#9aa5ff;
+font-size:20px;
+max-width:700px;
+margin-bottom:40px;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:50px;
+background:linear-gradient(135deg,#00d4ff,#007bff);
+border:none;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 40px rgba(0,212,255,.6);
+}
+
+/* FEATURES */
+
+.features{
+padding:120px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:70px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:40px;
+}
+
+.card{
+background:rgba(20,20,35,.6);
+border:1px solid rgba(0,212,255,.2);
+border-radius:20px;
+padding:30px;
+transition:.5s;
+backdrop-filter:blur(20px);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+
+.icon{
+font-size:40px;
+margin-bottom:15px;
+}
+
+/* PORTFOLIO */
+
+.portfolio{
+padding:120px 10%;
+}
+
+.project{
+height:250px;
+border-radius:20px;
+background:linear-gradient(135deg,#111,#222);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+}
+
+/* TESTIMONIAL */
+
+.testimonials{
+padding:120px 10%;
+text-align:center;
+}
+
+.quote{
+max-width:700px;
+margin:auto;
+color:#9aa5ff;
+}
+
+/* CTA */
+
+.cta{
+padding:140px 10%;
+text-align:center;
+}
+
+.cta h2{
+font-size:45px;
+margin-bottom:30px;
+}
+
+/* FOOTER */
+
+footer{
+padding:60px;
+text-align:center;
+color:#777;
+border-top:1px solid #222;
+}
+
+
+    /* craftynex-brand-overrides */
+    .logo {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.7rem;
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      -webkit-text-fill-color: initial !important;
+      color: #f8fbff !important;
+      letter-spacing: 0 !important;
+      line-height: 1;
+    }
+    .logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 184, 255, 0.5);
+      box-shadow: 0 0 0 5px rgba(22, 184, 255, 0.06), 0 14px 32px rgba(22, 184, 255, 0.18);
+    }
+    .logo span span { color: #16b8ff; }
+  </style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+
+<nav>
+
+<div class="logo"><img src="assets/craftynex-logo.png" alt=""><span>Crafty<span>Nex</span></span></div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Services</a>
+<a href="#">Portfolio</a>
+<a href="#">Contact</a>
+</div>
+
+<button class="btn">Start Project</button>
+
+</nav>
+
+<section class="hero">
+
+<h1>Build The Future With CraftyNex</h1>
+
+<p>
+We design high-performance websites, apps and digital products
+for startups and businesses.
+</p>
+
+<button class="btn">Get Started</button>
+
+</section>
+
+<section class="features">
+
+<h2 class="section-title">What We Do</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">ðŸŒ</div>
+<h3>Web Development</h3>
+<p>Modern fast websites with stunning UI.</p>
+</div>
+
+<div class="card">
+<div class="icon">ðŸ“±</div>
+<h3>Mobile Apps</h3>
+<p>Android and iOS apps with smooth UX.</p>
+</div>
+
+<div class="card">
+<div class="icon">âš™ï¸</div>
+<h3>Custom Software</h3>
+<p>Automation tools and SaaS platforms.</p>
+</div>
+
+<div class="card">
+<div class="icon">ðŸ“ˆ</div>
+<h3>SEO & Marketing</h3>
+<p>Grow your traffic and conversions.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="portfolio">
+
+<h2 class="section-title">Our Work</h2>
+
+<div class="grid">
+
+<div class="project">Startup Dashboard</div>
+<div class="project">Mobile App UI</div>
+<div class="project">Ecommerce Platform</div>
+
+</div>
+
+</section>
+
+<section class="testimonials">
+
+<h2 class="section-title">What Clients Say</h2>
+
+<p class="quote">
+â€œCraftyNex built our entire digital platform and the results were amazing.â€
+</p>
+
+</section>
+
+<section class="cta">
+
+<h2>Ready To Build Your Startup?</h2>
+
+<button class="btn">Start Your Project</button>
+
+</section>
+
+<footer>
+
+Â© 2026 CraftyNex â€” Crafted with Innovation
+
+</footer>
+
+</body>
+</html>
+```

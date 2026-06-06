@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CraftyNex – Internships & Projects</title>
+  <link rel="icon" href="assets/craftynex-logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(18, 18, 28, 0.78);
+      --cyan: #00d4ff;
+      --blue: #007bff;
+      --glow: rgba(0, 212, 255, 0.32);
+      --text: #f0f4ff;
+      --muted: #a0b0ff;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 4rem 5%;
+    }
+
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    h1, h2 {
+      text-align: center;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 3.5rem;
+    }
+
+    h1 { font-size: clamp(3.8rem, 8vw, 6.5rem); font-weight: 800; }
+    h2 { font-size: 3.2rem; margin: 8rem 0 4rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2.4rem;
+      max-width: 1800px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0,212,255,0.18);
+      border-radius: 20px;
+      padding: 2.4rem;
+      transition: all 0.55s ease;
+      opacity: 0;
+      transform: translateY(40px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-14px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 50px var(--glow);
+    }
+
+    .card h3 {
+      font-size: 1.95rem;
+      margin-bottom: 1.2rem;
+      color: var(--cyan);
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin: 1.4rem 0;
+    }
+
+    .card li {
+      margin-bottom: 0.9rem;
+      padding-left: 1.6rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 22px var(--glow);
+      transition: all 0.5s;
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 40px var(--glow);
+    }
+
+    /* Project specific */
+    .project-images {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.2rem;
+      margin: 1.6rem 0;
+      padding-bottom: 0.8rem;
+      scrollbar-width: thin;
+    }
+
+    .project-images::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .project-images::-webkit-scrollbar-thumb {
+      background: var(--cyan);
+      border-radius: 4px;
+    }
+
+    .project-images img {
+      width: 340px;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      transition: transform 0.45s;
+    }
+
+    .project-images img:hover {
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<h1>CraftyNex</h1>
+
+<section>
+  <h2>Internship Programs with Certification</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Python Internship</h3>
+      <p>Intensive hands-on training in Python programming, automation, scripting, data manipulation, APIs, and backend basics.</p>
+      <ul>
+        <li>Duration: 3–6 months</li>
+        <li>Real-world mini & major projects</li>
+        <li>Weekly code reviews + doubt sessions</li>
+        <li>Git & collaboration best practices</li>
+        <li>Industry recognized certificate</li>
+        <li>Resume building & placement support</li>
+      </ul>
+      <a href="https://razorpay.me/@craftynex" class="btn" target="_blank">Enroll Now — ₹14,999</a>
+    </div>
+
+    <div class="card">
+      <h3>DevOps Internship</h3>
+      <p>Learn modern DevOps culture: CI/CD, containerization, orchestration, cloud infrastructure, monitoring & automation at scale.</p>
+      <ul>
+        <li>Duration: 4–6 months</li>
+        <li>Docker, Kubernetes, Jenkins/GitHub Actions</li>
+        <li>AWS/GCP/Azure hands-on labs</li>
+        <li>Terraform & Ansible</li>
+        <li>Monitoring (Prometheus + Grafana)</li>
+        <li>Certificate + real pipeline portfolio</li>
+      </ul>
+      <a href="https://razorpay.me/@craftynex" class="btn" target="_blank">Enroll Now — ₹16,499</a>
+    </div>
+
+    <div class="card">
+      <h3>Data Analyst Internship</h3>
+      <p>Become job-ready: Excel → SQL → Python (Pandas/NumPy) → Power BI/Tableau → storytelling with data.</p>
+      <ul>
+        <li>Duration: 3–5 months</li>
+        <li>Real business case studies</li>
+        <li>End-to-end dashboard projects</li>
+        <li>Advanced Excel + SQL mastery</li>
+        <li>Visualization & insight presentation</li>
+        <li>Certificate + LinkedIn badge</li>
+      </ul>
+      <a href="https://razorpay.me/@craftynex" class="btn" target="_blank">Enroll Now — ₹15,499</a>
+    </div>
+
+    <div class="card">
+      <h3>Web Development Internship</h3>
+      <p>Full modern stack: HTML/CSS/JS → React/Next.js → Node.js/Express → MongoDB/PostgreSQL → deployment.</p>
+      <ul>
+        <li>Duration: 4–6 months</li>
+        <li>Build 5+ production-grade websites</li>
+        <li>Responsive + dark mode design</li>
+        <li>Authentication, APIs, payments</li>
+        <li>Vercel/Netlify deployment</li>
+        <li>Certificate + GitHub portfolio</li>
+      </ul>
+      <a href="https://razorpay.me/@craftynex" class="btn" target="_blank">Enroll Now — ₹15,999</a>
+    </div>
+
+    <div class="card">
+      <h3>Android Development Internship</h3>
+      <p>Professional Android apps with Kotlin, Jetpack Compose, MVVM, Room, Retrofit, Firebase & Play Store publishing.</p>
+      <ul>
+        <li>Duration: 4–6 months</li>
+        <li>Develop 3+ full apps</li>
+        <li>Modern Material 3 design</li>
+        <li>Offline support & notifications</li>
+        <li>Testing & debugging</li>
+        <li>Certificate + published apps</li>
+      </ul>
+      <a href="https://razorpay.me/@craftynex" class="btn" target="_blank">Enroll Now — ₹16,299</a>
+    </div>
+
+  </div>
+</section>
+
+
+<section>
+  <h2>10 Best Projects Showcase</h2>
+  <div class="grid">
+
+    <!-- Repeat this .card block 10 times with different content -->
+    <div class="card">
+      <div class="project-images">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800" alt="Project 1">
+        <img src="https://images.unsplash.com/photo-1551650975-60cb6f7b6d8a?w=800" alt="Project 1-2">
+        <img src="https://images.unsplash.com/photo-1556740714-a8395b3a74dd?w=800" alt="Project 1-3">
+        <img src="https://images.unsplash.com/photo-1551288049-b1f4d9e6a6d8?w=800" alt="Project 1-4">
+        <img src="https://images.unsplash.com/photo-1556742034-c4c1e6a2e6e0?w=800" alt="Project 1-5">
+      </div>
+      <div>
+        <h3>Smart Inventory Management System</h3>
+        <p>Full-stack web app with real-time stock tracking, barcode scanning, low-stock alerts, and admin dashboard.</p>
+        <a href="https://razorpay.me/@craftynex" class="btn" target="_blank">Buy Project Access — ₹12,999</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="project-images">
+        <img src="https://images.unsplash.com/photo-1556740714-a8395b3a74dd?w=800" alt="Project 2">
+        <img src="https://images.unsplash.com/photo-1551650975-60cb6f7b6d8a?w=800" alt="Project 2-2">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800" alt="Project 2-3">
+        <img src="https://images.unsplash.com/photo-1551288049-b1f4d9e6a6d8?w=800" alt="Project 2-4">
+        <img src="https://images.unsplash.com/photo-1556742034-c4c1e6a2e6e0?w=800" alt="Project 2-5">
+      </div>
+      <div>
+        <h3>AI-Powered Resume Analyzer</h3>
+        <p>Python + NLP tool that scores resumes, suggests improvements, keyword matching & ATS compatibility check.</p>
+        <a href="https://razorpay.me/@craftynex" class="btn" target="_blank">Buy Project Access — ₹11,999</a>
+      </div>
+    </div>
+
+    <!-- Add 8 more similar .card blocks here with different titles, descriptions, Razorpay links and image sets -->
+
+  </div>
+</section>
+
+<script>
+  tsParticles.load("particles-js", {
+    particles: {
+      number: { value: 30 },
+      color: { value: ["#00d4ff","#007bff"] },
+      opacity: { value: 0.4, random: true },
+      size: { value: 2.8, random: true },
+      move: { enable: true, speed: 0.6, random: true }
+    },
+    interactivity: { events: { onhover: { enable: true, mode: "attract" } } }
+  });
+
+  gsap.utils.toArray(".card").forEach((card, i) => {
+    gsap.to(card, {
+      opacity: 1,
+      y: 0,
+      duration: 1.3,
+      ease: "power3.out",
+      scrollTrigger: { trigger: card, start: "top 85%" },
+      delay: i * 0.12
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+﻿```html id="ultra-premium-craftynex"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftyNex - Build Your Digital Future</title>
+  <link rel="icon" href="assets/craftynex-logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#050509;
+--card:rgba(20,20,35,.6);
+--accent:#00d4ff;
+--accent2:#007bff;
+--text:#ffffff;
+--text2:#9aa5ff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Inter;
+background:linear-gradient(135deg,#050509,#000);
+color:white;
+overflow-x:hidden;
+}
+
+/* background */
+
+.aurora{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-2;
+background:
+radial-gradient(circle at 20% 30%, rgba(0,212,255,.2), transparent 40%),
+radial-gradient(circle at 80% 60%, rgba(0,123,255,.25), transparent 40%);
+animation:move 10s infinite alternate;
+}
+
+@keyframes move{
+0%{transform:translateY(0)}
+100%{transform:translateY(-60px)}
+}
+
+/* cursor */
+
+.cursor{
+width:10px;height:10px;background:#00d4ff;border-radius:50%;
+position:fixed;pointer-events:none;transform:translate(-50%,-50%);
+box-shadow:0 0 15px #00d4ff;z-index:9999;
+}
+
+.cursor-trail{
+width:35px;height:35px;border:1px solid rgba(0,212,255,.6);
+border-radius:50%;position:fixed;pointer-events:none;
+transform:translate(-50%,-50%);transition:.15s;z-index:9998;
+}
+
+/* nav */
+
+nav{
+position:fixed;top:0;width:100%;
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 6%;backdrop-filter:blur(20px);
+background:rgba(0,0,0,.3);z-index:1000;
+}
+
+.logo{
+font-size:22px;font-weight:800;
+background:linear-gradient(90deg,#00d4ff,#007bff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{display:flex;gap:25px;}
+.nav-links a{color:#9aa5ff;text-decoration:none;}
+
+/* hero */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 10%;
+position:relative;
+}
+
+.hero h1{
+font-size:clamp(3rem,8vw,6rem);
+font-weight:800;
+background:linear-gradient(90deg,#fff,#00d4ff,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin:20px 0;
+color:var(--text2);
+font-size:18px;
+max-width:600px;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:50px;
+background:linear-gradient(135deg,#00d4ff,#007bff);
+border:none;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 40px rgba(0,212,255,.6);
+}
+
+/* floating cards */
+
+.float-card{
+position:absolute;
+background:var(--card);
+padding:15px;
+border-radius:15px;
+border:1px solid rgba(0,212,255,.2);
+backdrop-filter:blur(15px);
+}
+
+/* sections */
+
+.section{
+padding:120px 10%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:60px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+border:1px solid rgba(0,212,255,.15);
+transition:.5s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 50px rgba(0,0,0,.6);
+}
+
+footer{
+text-align:center;
+padding:50px;
+color:#888;
+border-top:1px solid #222;
+}
+
+/* responsive */
+
+@media(max-width:768px){
+.nav-links{display:none;}
+.hero h1{font-size:3rem;}
+}
+
+
+    /* craftynex-brand-overrides */
+    .logo {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.7rem;
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      -webkit-text-fill-color: initial !important;
+      color: #f8fbff !important;
+      letter-spacing: 0 !important;
+      line-height: 1;
+    }
+    .logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 184, 255, 0.5);
+      box-shadow: 0 0 0 5px rgba(22, 184, 255, 0.06), 0 14px 32px rgba(22, 184, 255, 0.18);
+    }
+    .logo span span { color: #16b8ff; }
+  </style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+
+<div class="cursor"></div>
+<div class="cursor-trail"></div>
+
+<nav>
+<div class="logo"><img src="assets/craftynex-logo.png" alt=""><span>Crafty<span>Nex</span></span></div>
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Services</a>
+<a href="#">Training</a>
+<a href="#">Contact</a>
+</div>
+<button class="btn">Start</button>
+</nav>
+
+<section class="hero">
+
+<h1>Build Your Digital Future</h1>
+<p>Projects, Internship & High Income Skills â€” All in One Platform</p>
+<button class="btn">Get Started</button>
+
+<!-- floating cards -->
+<div class="float-card" style="top:20%; left:10%;">ðŸ“Š Analytics</div>
+<div class="float-card" style="top:30%; right:10%;">ðŸ“± App UI</div>
+<div class="float-card" style="bottom:20%; left:20%;">ðŸ’» Web Dev</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="title">Our Services</h2>
+
+<div class="grid">
+
+<div class="card">ðŸŒ Web Development</div>
+<div class="card">ðŸ“± App Development</div>
+<div class="card">âš™ï¸ Software Solutions</div>
+<div class="card">ðŸ“ˆ SEO Marketing</div>
+<div class="card">ðŸŽ¨ Graphic Design</div>
+<div class="card">ðŸ“¢ Ads Management</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="title">Training & Internship</h2>
+
+<div class="grid">
+
+<div class="card">Data Science + ML</div>
+<div class="card">Generative AI</div>
+<div class="card">Prompt Engineering</div>
+<div class="card">UI/UX Design</div>
+<div class="card">Web Development</div>
+<div class="card">App Development</div>
+
+</div>
+
+</section>
+
+<footer>
+Â© 2026 CraftyNex | Built with ðŸ”¥ by Aman Gupta & ChatGPT
+</footer>
+
+<script>
+
+/* cursor */
+
+const c=document.querySelector(".cursor");
+const t=document.querySelector(".cursor-trail");
+
+document.addEventListener("mousemove",e=>{
+c.style.left=e.clientX+"px";
+c.style.top=e.clientY+"px";
+t.style.left=e.clientX+"px";
+t.style.top=e.clientY+"px";
+});
+
+/* floating animation */
+
+document.querySelectorAll(".float-card").forEach(card=>{
+card.addEventListener("mousemove",(e)=>{
+const rect=card.getBoundingClientRect();
+const x=e.clientX-rect.left;
+const y=e.clientY-rect.top;
+
+card.style.transform=
+`rotateX(${(y-rect.height/2)/10}deg) rotateY(${(rect.width/2-x)/10}deg)`;
+});
+});
+
+</script>
+
+</body>
+</html>
+```

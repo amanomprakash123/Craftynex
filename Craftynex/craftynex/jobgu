@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CraftyNex – Job-Guaranteed Career Program</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(18, 18, 28, 0.78);
+      --cyan: #00d4ff;
+      --blue: #007bff;
+      --glow: rgba(0, 212, 255, 0.45);
+      --text: #f0f4ff;
+      --muted: #a0b0ff;
+      --shine: linear-gradient(135deg, transparent, rgba(255,255,255,0.18), transparent);
+      --success: #00ff9d;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 4rem 5%;
+      overflow-x: hidden;
+    }
+    #particles-js { position: fixed; inset: 0; z-index: -1; opacity: 0.75; }
+    h1, h2 {
+      text-align: center;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), #ff00aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2rem;
+    }
+    h1 { font-size: clamp(4.5rem, 10vw, 8rem); font-weight: 900; letter-spacing: -3px; }
+    h2 { font-size: 3.5rem; margin: 6rem 0 4rem; text-shadow: 0 0 25px var(--glow); }
+    .intro { text-align: center; max-width: 900px; margin: 0 auto 4rem; font-size: 1.2rem; line-height: 1.8; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem; max-width: 1800px; margin: 0 auto; perspective: 1600px; }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 28px;
+      padding: 2.6rem;
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateY(80px) rotateX(12deg);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s ease-out, box-shadow 0.5s;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: -150%; background: var(--shine); opacity: 0;
+      transition: opacity 0.7s, transform 1s; transform: translateX(-120%) rotate(40deg);
+    }
+    .card:hover::before { opacity: 0.8; transform: translateX(220%) rotate(40deg); }
+    .card:hover { transform: translateY(-25px) scale(1.04) rotateX(0deg) rotateY(0deg); box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 90px var(--glow); }
+    .card img.banner { width: 100%; height: 200px; object-fit: cover; border-radius: 18px; margin-bottom: 1.8rem; box-shadow: 0 12px 35px rgba(0,0,0,0.6); }
+    .card h3 { font-size: 2.2rem; margin-bottom: 1.2rem; color: var(--cyan); text-shadow: 0 0 18px var(--glow); }
+    .card p { color: var(--muted); line-height: 1.7; font-size: 1.1rem; margin-bottom: 1rem; }
+    .card ul { list-style: none; margin: 1.5rem 0; }
+    .card li { margin-bottom: 1rem; padding-left: 1.8rem; position: relative; font-size: 1.08rem; }
+    .card li::before { content: "⚡"; position: absolute; left: 0; color: var(--success); font-size: 1.3rem; line-height: 1; }
+    .btn {
+      display: inline-block; padding: 1rem 2.6rem; margin-top: 1.5rem;
+      background: linear-gradient(135deg, var(--cyan), var(--blue)); border: none; border-radius: 50px;
+      color: white; font-weight: 700; text-decoration: none; box-shadow: 0 0 30px var(--glow);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer;
+    }
+    .btn:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 0 70px var(--glow), 0 0 120px rgba(0,212,255,0.5); }
+    .promise { background: rgba(0,212,255,0.08); border: 1px solid var(--cyan); border-radius: 20px; padding: 2.5rem; margin: 6rem auto; max-width: 1000px; text-align: center; font-size: 1.15rem; line-height: 1.8; }
+    .promise strong { color: var(--cyan); }
+    #reg-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999; align-items: center; justify-content: center; }
+    .modal-content { background: var(--card); backdrop-filter: blur(25px); border: 2px solid var(--cyan); border-radius: 24px; padding: 3rem; max-width: 520px; width: 92%; box-shadow: 0 0 80px var(--glow); }
+    .close { float: right; font-size: 3rem; cursor: pointer; color: var(--cyan); line-height: 0.8; }
+    input, select, textarea { width: 100%; padding: 1rem; margin: 1rem 0; border: 1px solid var(--cyan); border-radius: 12px; background: rgba(255,255,255,0.06); color: var(--text); font-size: 1.05rem; }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 20px var(--glow); }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div id="particles-js"></div>
+
+<h1>CraftyNex Job-Guaranteed Career Program</h1>
+<h2>Learn • Build • Get Placed</h2>
+
+<p class="intro">Our Job-Guaranteed Program is designed for serious learners who want to transition into real tech roles with confidence.<br>This is not just training — it’s a career pathway.</p>
+
+<div class="grid">
+
+  <div class="card" data-program="UI/UX Design">
+    <img class="banner" src="https://cdn.dribbble.com/userupload/37441557/file/original-f3d273f1dfba6eead3f849b7b61f0adc.png?resize=800x600" alt="Neon Futuristic UI/UX Design">
+    <h3>UI/UX Design</h3>
+    <p>Design experiences users love.</p>
+    <ul>
+      <li>UI/UX design using Figma</li>
+      <li>Wireframing, prototyping & design systems</li>
+      <li>User research & usability testing</li>
+      <li>Real client interfaces & product flows</li>
+      <li>Accessibility & interaction design</li>
+    </ul>
+    <button class="btn apply-btn">Enroll & Get Placed</button>
+  </div>
+
+  <div class="card" data-program="Web Development">
+    <img class="banner" src="https://cdn.dribbble.com/userupload/44466524/file/c72ed0da53d7cf3f65a3dff79de9ee50.jpg?resize=800x600" alt="Futuristic Web Development Dashboard">
+    <h3>Web Development</h3>
+    <p>Build modern, scalable websites from scratch.</p>
+    <ul>
+      <li>HTML, CSS, JavaScript (core fundamentals)</li>
+      <li>React / Next.js for modern frontends</li>
+      <li>Backend basics (APIs, auth, databases)</li>
+      <li>Responsive & performance-optimized design</li>
+      <li>Deployment using Vercel / Netlify</li>
+    </ul>
+    <button class="btn apply-btn">Enroll & Get Placed</button>
+  </div>
+
+  <div class="card" data-program="Android App Development">
+    <img class="banner" src="https://thumbs.dreamstime.com/z/futuristic-dark-mode-ai-dashboard-interface-neon-green-accents-featuring-buttons-icons-ui-elements-technology-421054459.jpg" alt="Dark Neon Android App UI">
+    <h3>Android App Development</h3>
+    <p>Create real Android apps used in the real world.</p>
+    <ul>
+      <li>Kotlin & modern Android architecture</li>
+      <li>Jetpack Compose & Material 3 UI</li>
+      <li>Firebase (Auth, Database, Notifications)</li>
+      <li>Offline support & app optimization</li>
+      <li>Play Store-ready app builds</li>
+    </ul>
+    <button class="btn apply-btn">Enroll & Get Placed</button>
+  </div>
+
+  <div class="card" data-program="Software Development (Python)">
+    <img class="banner" src="https://cdn.dribbble.com/userupload/35293619/file/original-5d7a8af8248c93b18384bffe6b72fc8b.png?resize=800x600" alt="Python Software Development Neon">
+    <h3>Software Development (Python)</h3>
+    <p>Build real software, not just scripts.</p>
+    <ul>
+      <li>Python fundamentals to advanced concepts</li>
+      <li>REST APIs & backend logic</li>
+      <li>Database integration (SQL / NoSQL)</li>
+      <li>Automation & backend services</li>
+      <li>Modular, production-style software systems</li>
+    </ul>
+    <button class="btn apply-btn">Enroll & Get Placed</button>
+  </div>
+
+  <div class="card" data-program="Data Analyst">
+    <img class="banner" src="https://cdn.dribbble.com/userupload/4794579/file/original-c56fa9b034dafc8b7ad4a296dc3fb88b.png?resize=800x600" alt="Dark Data Analytics Dashboard">
+    <h3>Data Analyst</h3>
+    <p>Turn data into business decisions.</p>
+    <ul>
+      <li>Excel for data analysis & reporting</li>
+      <li>SQL for database querying</li>
+      <li>Python (Pandas, NumPy) for data processing</li>
+      <li>Data visualization & dashboards</li>
+      <li>Business insights & case studies</li>
+    </ul>
+    <button class="btn apply-btn">Enroll & Get Placed</button>
+  </div>
+
+  <div class="card" data-program="Digital Marketing & SEO">
+    <img class="banner" src="https://cdn.dribbble.com/userupload/17401732/file/original-2141f447bdaa260dc72c2dd81c7d4a8e.png?resize=800x600" alt="Neon Digital Marketing Analytics">
+    <h3>Digital Marketing & SEO</h3>
+    <p>Grow brands using data-driven marketing.</p>
+    <ul>
+      <li>SEO fundamentals & on-page optimization</li>
+      <li>Google tools (Search Console, Analytics)</li>
+      <li>Content & social media strategy</li>
+      <li>Website traffic & growth analysis</li>
+      <li>Real website performance improvement</li>
+    </ul>
+    <button class="btn apply-btn">Enroll & Get Placed</button>
+  </div>
+
+</div>
+
+<div class="promise">
+  <h2>What Makes It Job-Guaranteed?</h2>
+  <ul style="text-align:left; max-width:800px; margin:2rem auto;">
+    <li>✅ Structured learning roadmap</li>
+    <li>✅ Live & real-world projects</li>
+    <li>✅ 1-to-1 mentorship & reviews</li>
+    <li>✅ Portfolio + GitHub / Case studies</li>
+    <li>✅ Interview preparation & mock interviews</li>
+    <li>✅ Resume & LinkedIn optimization</li>
+    <li>✅ Placement assistance with hiring partners</li>
+  </ul>
+  <p><strong>Job guarantee applies after successful completion of the program, assessments, and project reviews.</strong></p>
+
+  <h2>Eligibility Criteria</h2>
+  <p>Basic computer knowledge • Commitment to learning • Minimum attendance & task completion • Final project evaluation clearance</p>
+  <p>(We work with motivated learners only.)</p>
+
+  <h2>Program Outcome</h2>
+  <p>Industry-ready skillset • Professional portfolio • Internship + experience certificate • Job interviews / placement support • Entry-level to junior-level roles</p>
+
+  <h2>Duration</h2>
+  <p>6–9 months (Skill + Project + Placement Phase)</p>
+
+  <h2 style="margin-top:2rem;">Craftynex Promise</h2>
+  <p style="font-size:1.3rem; font-weight:600;"><strong>We don’t sell dreams. We build careers through skills, discipline, and real work.</strong></p>
+</div>
+
+<!-- Modal Form with Formspree -->
+<div id="reg-modal">
+  <div class="modal-content">
+    <span class="close">×</span>
+    <h2>Enroll in Job-Guaranteed Program</h2>
+    <form id="apply-form" action="https://formspree.io/f/xaqqezko" method="POST">
+      <input type="text" name="name" id="name" placeholder="Your Full Name" required>
+      <input type="email" name="email" id="email" placeholder="Your Email" required>
+      <input type="tel" name="phone" id="phone" placeholder="Your Phone Number" required>
+      <select name="program" id="program" required>
+        <option value="">Select Career Track</option>
+      </select>
+      <textarea name="message" id="message" placeholder="Tell us why you're motivated for this program (optional)" rows="4"></textarea>
+      <button type="submit" class="btn">Submit & Start Your Career</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  tsParticles.load("particles-js", {
+    particles: {
+      number: { value: 60 },
+      color: { value: ["#00d4ff","#007bff","#ff00aa","#00ff9d"] },
+      opacity: { value: 0.6, random: true },
+      size: { value: 4, random: true },
+      move: { enable: true, speed: 1.2, random: true }
+    },
+    interactivity: { events: { onhover: { enable: true, mode: "attract" } } }
+  });
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      const tiltX = (y / rect.height) * 22;
+      const tiltY = -(x / rect.width) * 22;
+      gsap.to(card, { rotationX: tiltX, rotationY: tiltY, duration: 0.7, ease: "power2.out" });
+    });
+    card.addEventListener('mouseleave', () => {
+      gsap.to(card, { rotationX: 0, rotationY: 0, duration: 1, ease: "power3.out" });
+    });
+  });
+
+  gsap.utils.toArray(".card").forEach((card, i) => {
+    gsap.to(card, {
+      opacity: 1, y: 0, rotationX: 0,
+      duration: 1.6, ease: "power4.out",
+      scrollTrigger: { trigger: card, start: "top 85%" },
+      delay: i * 0.18
+    });
+  });
+
+  const modal = document.getElementById('reg-modal');
+  const closeBtn = document.querySelector('.close');
+  const applyBtns = document.querySelectorAll('.apply-btn');
+  const programSelect = document.getElementById('program');
+
+  applyBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const program = btn.parentElement.dataset.program;
+      programSelect.innerHTML = `<option value="${program}">${program}</option><option value="">Other Track</option>`;
+      modal.style.display = 'flex';
+    });
+  });
+
+  closeBtn.addEventListener('click', () => modal.style.display = 'none');
+  window.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+
+  document.getElementById('apply-form').addEventListener('submit', e => {
+    const name = document.getElementById('name').value;
+    const program = document.getElementById('program').value;
+    const waMsg = encodeURIComponent(`Hi CraftyNex! Enrolling in Job-Guaranteed Program:\nName: ${name}\nTrack: ${program}`);
+    setTimeout(() => {
+      window.open(`https://wa.me/917028804515?text=${waMsg}`, '_blank');
+    }, 800);
+  });
+</script>
+</body>
+</html>
